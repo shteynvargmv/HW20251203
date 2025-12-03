@@ -1,0 +1,226 @@
+{
+	"info": {
+		"_postman_id": "a8c5f836-8be9-4f1b-992f-f360f71e3b35",
+		"name": "Author",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49540025",
+		"_collection_link": "https://parfen-marina-9786152.postman.co/workspace/Marina's-Workspace~d1a7fa7c-57cb-4d09-8448-3d8995282019/collection/49540025-a8c5f836-8be9-4f1b-992f-f360f71e3b35?action=share&source=collection_link&creator=49540025"
+	},
+	"item": [
+		{
+			"name": "Add",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"firstName\":\"Name\",\r\n    \"lastName\":\"Surname\",\r\n    \"email\":\"mail@yandex.ru\",\r\n    \"age\":10,\r\n    \"country\":\"Mexico\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/author/add",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"author",
+						"add"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Generate",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/author/generate/10",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"author",
+						"generate",
+						"10"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "FindByEmail",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/api/author/find?email=shayne.pfannerstill@gmail.com",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"author",
+						"find"
+					],
+					"query": [
+						{
+							"key": "email",
+							"value": "shayne.pfannerstill@gmail.com"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "findByCountry",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/api/author/find?country=Russian Federation",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"author",
+						"find"
+					],
+					"query": [
+						{
+							"key": "country",
+							"value": "Russian Federation"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "findByAgeGreaterThan, findByAgeBetween",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/api/author/find/age?ageFrom=20&ageTo=100",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"author",
+						"find",
+						"age"
+					],
+					"query": [
+						{
+							"key": "ageFrom",
+							"value": "20"
+						},
+						{
+							"key": "ageTo",
+							"value": "100"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "FindByName",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/api/author/find?name=Tabetha",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"author",
+						"find"
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "Tabetha"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "FindAndSortByAge",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/api/author/find&sort?country=Bahamas",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"author",
+						"find&sort"
+					],
+					"query": [
+						{
+							"key": "country",
+							"value": "Bahamas"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
