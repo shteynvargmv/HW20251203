@@ -40,9 +40,9 @@ public class AuthorController {
     }
 
     @GetMapping("/find")
-    public ResponseEntity<?> find(@RequestParam(required = false) @Size(min=1) String email,
-                                  @RequestParam(required = false) @Size(min=1) String country,
-                                  @RequestParam(required = false) @Size(min=1) String name) {
+    public ResponseEntity<?> find(@RequestParam(required = false) @Size(min = 1) String email,
+                                  @RequestParam(required = false) @Size(min = 1) String country,
+                                  @RequestParam(required = false) @Size(min = 1) String name) {
 
         if ((email != null && country == null && name == null) ||
                 (country != null && email == null && name == null) ||
@@ -62,8 +62,8 @@ public class AuthorController {
                 } else {
                     return new ResponseEntity<>(HttpStatus.NOT_FOUND);
                 }
-            } else  { //name != null
-                List<AuthorDTO> authors = authorServiceImpl.findAuthorsByFirstNameOrLastName(name) ;
+            } else { //name != null
+                List<AuthorDTO> authors = authorServiceImpl.findAuthorsByFirstNameOrLastName(name);
                 if (authors != null && !authors.isEmpty()) {
                     return new ResponseEntity<>(authors, HttpStatus.OK);
                 } else {
@@ -80,7 +80,7 @@ public class AuthorController {
 
     @GetMapping("/find/age")
     public ResponseEntity<?> findByAge(@RequestParam @Positive Integer ageFrom,
-                                       @RequestParam(required = false) @Positive Integer ageTo) {
+                                       @RequestParam(required = false) @Positive @Max(value = 130) Integer ageTo) {
 
         if (ageTo != null) {
             List<AuthorDTO> authors = authorServiceImpl.findAuthorsByAgeBetween(ageFrom, ageTo);
@@ -99,10 +99,53 @@ public class AuthorController {
         }
     }
 
+    @GetMapping("/find&sort")
+    public ResponseEntity<?> findAndSort(@RequestParam(required = false) @Size(min = 1) String email,
+                                         @RequestParam(required = false) @Size(min = 1) String country,
+                                         @RequestParam(required = false) @Size(min = 1) String name) {
 
+        if ((email != null && country == null && name == null) ||
+                (country != null && email == null && name == null) ||
+                (name != null && email == null && country == null)) {
 
-//    findByFirstNameOrLastName - найти по имени ИЛИ фамилии
-//    findByCountryOrderByAgeDesc - найти по стране и отсортировать по возрасту (убывание)
-//    findTop3ByOrderByAgeDesc - найти топ-3 самых старших авторов
+            if (email != null) {
+                List<AuthorDTO> authors = authorServiceImpl.findAuthorsByEmailOrderByAgeDesc(email);
+                if (authors != null && !authors.isEmpty()) {
+                    return new ResponseEntity<>(authors, HttpStatus.OK);
+                } else {
+                    return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+                }
+            } else if (country != null) {
+                List<AuthorDTO> authors = authorServiceImpl.findAuthorsByCountryOrderByAgeDesc(country);
+                if (authors != null && !authors.isEmpty()) {
+                    return new ResponseEntity<>(authors, HttpStatus.OK);
+                } else {
+                    return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+                }
+            } else { //name != null
+                List<AuthorDTO> authors = authorServiceImpl.findAuthorsByFirstNameOrLastNameOrderByAgeDesc(name);
+                if (authors != null && !authors.isEmpty()) {
+                    return new ResponseEntity<>(authors, HttpStatus.OK);
+                } else {
+                    return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+                }
+            }
+
+        } else {
+            return new ResponseEntity<>(new HashMap<>() {{
+                put("error", "Укажите email, name или country");
+            }}, HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @GetMapping("/top3&sort")
+    public ResponseEntity<?> top3AndSort() {
+        List<AuthorDTO> authors = authorServiceImpl.findTop3ByOrderByAgeDesc();
+        if (authors != null && !authors.isEmpty()) {
+            return new ResponseEntity<>(authors, HttpStatus.OK);
+        } else {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+    }
 }
 

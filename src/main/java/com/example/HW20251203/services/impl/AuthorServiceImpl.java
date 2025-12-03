@@ -62,11 +62,11 @@ public class AuthorServiceImpl implements AuthorService {
                 author.setEmail(fakerData.internet().emailAddress());
                 author.setCountry(fakerData.country().name());
                 Author authorNew = authorRepository.save(author);
-                if (authorNew == null){
+                if (authorNew == null) {
                     authorRepository.deleteAll();
                     return null;
                 } else {
-                   authors.add(this.convertToDTO(authorRepository.getAuthorById(authorNew.getId())));
+                    authors.add(this.convertToDTO(authorRepository.getAuthorById(authorNew.getId())));
                 }
             }
             return authors;
@@ -76,28 +76,8 @@ public class AuthorServiceImpl implements AuthorService {
     }
 
     @Override
-    public List<AuthorDTO> findAuthorsByEmail(String email) {
-        return authorRepository.findAuthorsByEmail(email).stream().map(this::convertToDTO).toList();
-    }
-
-    @Override
-    public List<AuthorDTO> findAuthorsByAgeGreaterThan(Integer age) {
-        return authorRepository.findAuthorsByAgeGreaterThan(age).stream().map(this::convertToDTO).toList();
-    }
-
-    @Override
-    public List<AuthorDTO> findAuthorsByAgeBetween(Integer ageFrom, Integer ageTo) {
-        return authorRepository.findAuthorsByAgeBetween(ageFrom,ageTo).stream().map(this::convertToDTO).toList();
-    }
-
-    @Override
     public List<AuthorDTO> findAuthorsByCountry(String country) {
         return authorRepository.findAuthorsByCountry(country).stream().map(this::convertToDTO).toList();
-    }
-
-    @Override
-    public List<AuthorDTO> findAuthorsByFirstNameOrLastName(String name) {
-        return authorRepository.findAuthorsByFirstNameOrLastName(name, name).stream().map(this::convertToDTO).toList();
     }
 
     @Override
@@ -106,8 +86,38 @@ public class AuthorServiceImpl implements AuthorService {
     }
 
     @Override
+    public List<AuthorDTO> findAuthorsByEmail(String email) {
+        return authorRepository.findAuthorsByEmail(email).stream().map(this::convertToDTO).toList();
+    }
+
+    @Override
+    public List<AuthorDTO> findAuthorsByEmailOrderByAgeDesc(String email) {
+        return authorRepository.findAuthorsByEmailOrderByAgeDesc(email).stream().map(this::convertToDTO).toList();
+    }
+
+    @Override
+    public List<AuthorDTO> findAuthorsByFirstNameOrLastName(String name) {
+        return authorRepository.findAuthorsByFirstNameOrLastName(name, name).stream().map(this::convertToDTO).toList();
+    }
+
+    @Override
+    public List<AuthorDTO> findAuthorsByFirstNameOrLastNameOrderByAgeDesc(String name) {
+        return authorRepository.findAuthorsByFirstNameOrLastNameOrderByAgeDesc(name, name).stream().map(this::convertToDTO).toList();
+    }
+
+    @Override
     public List<AuthorDTO> findTop3ByOrderByAgeDesc() {
         return authorRepository.findTop3ByOrderByAgeDesc().stream().map(this::convertToDTO).toList();
+    }
+
+    @Override
+    public List<AuthorDTO> findAuthorsByAgeBetween(Integer ageFrom, Integer ageTo) {
+        return authorRepository.findAuthorsByAgeBetween(ageFrom, ageTo).stream().map(this::convertToDTO).toList();
+    }
+
+    @Override
+    public List<AuthorDTO> findAuthorsByAgeGreaterThan(Integer age) {
+        return authorRepository.findAuthorsByAgeGreaterThan(age).stream().map(this::convertToDTO).toList();
     }
 }
 

@@ -15,15 +15,19 @@ public interface AuthorRepository extends JpaRepository<Author, Long> {
 
     List<Author> findAuthorsByEmail(String email);
 
-    List<Author> findAuthorsByAgeGreaterThan(Integer age);
-
-    List<Author> findAuthorsByAgeBetween(Integer ageFrom, Integer ageTo);
+    List<Author> findAuthorsByEmailOrderByAgeDesc(String email);
 
     List<Author> findAuthorsByCountry(String country);
 
+    List<Author> findAuthorsByCountryOrderByAgeDesc(String country);
+
     List<Author> findAuthorsByFirstNameOrLastName(String firstName, String lastName);
 
-    List<Author> findAuthorsByCountryOrderByAgeDesc(String country);
+    List<Author> findAuthorsByFirstNameOrLastNameOrderByAgeDesc(String firstName, String lastName);
+
+    List<Author> findAuthorsByAgeGreaterThan(Integer age);
+
+    List<Author> findAuthorsByAgeBetween(Integer ageFrom, Integer ageTo);
 
     List<Author> findTop3ByOrderByAgeDesc();
 }

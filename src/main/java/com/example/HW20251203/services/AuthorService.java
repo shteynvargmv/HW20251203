@@ -10,11 +10,13 @@ public interface AuthorService {
     AuthorDTO add(AuthorDTO authorDTO);
     List<AuthorDTO> generate(Integer count);
     List<AuthorDTO> findAuthorsByEmail(String email);
+    List<AuthorDTO> findAuthorsByEmailOrderByAgeDesc(String email);
+    List<AuthorDTO> findAuthorsByFirstNameOrLastName(String name);
+    List<AuthorDTO> findAuthorsByFirstNameOrLastNameOrderByAgeDesc(String name);
+    List<AuthorDTO> findAuthorsByCountry(String country);
+    List<AuthorDTO> findAuthorsByCountryOrderByAgeDesc(String country);
     List<AuthorDTO> findAuthorsByAgeGreaterThan(Integer age);
     List<AuthorDTO> findAuthorsByAgeBetween(Integer ageFrom, Integer ageTo);
-    List<AuthorDTO> findAuthorsByCountry(String country);
-    List<AuthorDTO> findAuthorsByFirstNameOrLastName(String name);
-    List<AuthorDTO> findAuthorsByCountryOrderByAgeDesc(String country);
     List<AuthorDTO> findTop3ByOrderByAgeDesc();
 }
 
