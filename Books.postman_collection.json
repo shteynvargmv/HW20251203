@@ -1,0 +1,299 @@
+{
+	"info": {
+		"_postman_id": "3856a6ec-2a5a-4362-9615-268a9006e8bb",
+		"name": "Books",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49540025",
+		"_collection_link": "https://parfen-marina-9786152.postman.co/workspace/Marina's-Workspace~d1a7fa7c-57cb-4d09-8448-3d8995282019/collection/49540025-3856a6ec-2a5a-4362-9615-268a9006e8bb?action=share&source=collection_link&creator=49540025"
+	},
+	"item": [
+		{
+			"name": "Generate",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/book/generate/20",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"book",
+						"generate",
+						"20"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "    {\r\n        \"title\": \"Mary Christmas\",\r\n        \"isbn\": \"9780064416543\",\r\n        \"publishedYear\": 2025,\r\n        \"price\": 1000.65,\r\n        \"pages\": 24,\r\n        \"authorId\": 14\r\n    }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/book/add",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"book",
+						"add"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Find(Title)",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "    {\r\n        \"title\": \"Mary Christmas\",\r\n        \"isbn\": \"9780064416543\",\r\n        \"publishedYear\": 2025,\r\n        \"price\": 1000.65,\r\n        \"pages\": 24,\r\n        \"authorId\": 14\r\n    }"
+				},
+				"url": {
+					"raw": "localhost:8080/api/book/find?title=Mary Christmas",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"book",
+						"find"
+					],
+					"query": [
+						{
+							"key": "title",
+							"value": "Mary Christmas"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Find(Price)",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "    {\r\n        \"title\": \"Mary Christmas\",\r\n        \"isbn\": \"9780064416543\",\r\n        \"publishedYear\": 2025,\r\n        \"price\": 1000.65,\r\n        \"pages\": 24,\r\n        \"authorId\": 14\r\n    }"
+				},
+				"url": {
+					"raw": "localhost:8080/api/book/find/greater?price=70000",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"book",
+						"find",
+						"greater"
+					],
+					"query": [
+						{
+							"key": "price",
+							"value": "70000"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Find(Year)",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "    {\r\n        \"title\": \"Mary Christmas\",\r\n        \"isbn\": \"9780064416543\",\r\n        \"publishedYear\": 2025,\r\n        \"price\": 1000.65,\r\n        \"pages\": 24,\r\n        \"authorId\": 14\r\n    }"
+				},
+				"url": {
+					"raw": "localhost:8080/api/book/find/published?yearFrom=1999&yearTo=2012",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"book",
+						"find",
+						"published"
+					],
+					"query": [
+						{
+							"key": "yearFrom",
+							"value": "1999"
+						},
+						{
+							"key": "yearTo",
+							"value": "2012"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Find(AuthorId)",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "    {\r\n        \"title\": \"Mary Christmas\",\r\n        \"isbn\": \"9780064416543\",\r\n        \"publishedYear\": 2025,\r\n        \"price\": 1000.65,\r\n        \"pages\": 24,\r\n        \"authorId\": 14\r\n    }"
+				},
+				"url": {
+					"raw": "localhost:8080/api/book/find/author/12",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"book",
+						"find",
+						"author",
+						"12"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Find(Pages)",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "    {\r\n        \"title\": \"Mary Christmas\",\r\n        \"isbn\": \"9780064416543\",\r\n        \"publishedYear\": 2025,\r\n        \"price\": 1000.65,\r\n        \"pages\": 24,\r\n        \"authorId\": 14\r\n    }"
+				},
+				"url": {
+					"raw": "localhost:8080/api/book/find/less?pages=200",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"book",
+						"find",
+						"less"
+					],
+					"query": [
+						{
+							"key": "pages",
+							"value": "200"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Find(TitleContains)",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "    {\r\n        \"title\": \"Mary Christmas\",\r\n        \"isbn\": \"9780064416543\",\r\n        \"publishedYear\": 2025,\r\n        \"price\": 1000.65,\r\n        \"pages\": 24,\r\n        \"authorId\": 14\r\n    }"
+				},
+				"url": {
+					"raw": "localhost:8080/api/book/find/contains?title=Mary",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"book",
+						"find",
+						"contains"
+					],
+					"query": [
+						{
+							"key": "title",
+							"value": "Mary"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

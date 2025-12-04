@@ -33,20 +33,20 @@ public class AuthorServiceImpl implements AuthorService {
 
     @Override
     public AuthorDTO add(AuthorDTO authorDTO) {
-        Author author = new Author();
-        author.setFirstName(authorDTO.getFirstName());
-        author.setLastName(authorDTO.getLastName());
-        author.setEmail(authorDTO.getEmail());
-        author.setAge(authorDTO.getAge());
-        author.setCountry(authorDTO.getCountry());
+        Author author = this.convertToEntity(authorDTO);
+//        Author author = new Author();
+//        author.setFirstName(authorDTO.getFirstName());
+//        author.setLastName(authorDTO.getLastName());
+//        author.setEmail(authorDTO.getEmail());
+//        author.setAge(authorDTO.getAge());
+//        author.setCountry(authorDTO.getCountry());
 
         Author authorNew = authorRepository.save(author);
 
         if (authorNew != null) {
             return this.convertToDTO(authorRepository.getAuthorById(authorNew.getId()));
-        } else {
-            return null;
         }
+        return null;
     }
 
     @Override

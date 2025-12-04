@@ -1,14 +1,13 @@
 package com.example.HW20251203.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import org.hibernate.validator.constraints.Range;
 import org.hibernate.validator.constraints.UniqueElements;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Author {
@@ -32,6 +31,9 @@ public class Author {
     @NotNull
     @PastOrPresent(message = "Момент создания не может быть в будущем")
     private LocalDateTime createdAt;
+
+    @OneToMany(mappedBy = "author")
+    private List<Book> books = new ArrayList<>();
 
     public Author(Long id, String firstName, String lastName, String email, Integer age, String country) {
         this.id = id;
@@ -75,6 +77,10 @@ public class Author {
         return createdAt;
     }
 
+    public List<Book> getBooks() {
+        return books;
+    }
+
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
@@ -93,6 +99,18 @@ public class Author {
 
     public void setCountry(String country) {
         this.country = country;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public void setBooks(List<Book> books) {
+        this.books = books;
     }
 }
 

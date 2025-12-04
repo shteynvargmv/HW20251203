@@ -1,6 +1,5 @@
 package com.example.HW20251203.repository;
 
-import com.example.HW20251203.dto.AuthorDTO;
 import com.example.HW20251203.entity.Author;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
