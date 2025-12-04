@@ -42,18 +42,15 @@
 		},
 		{
 			"name": "Add",
-			"protocolProfileBehavior": {
-				"disableBodyPruning": true
-			},
 			"request": {
 				"auth": {
 					"type": "noauth"
 				},
-				"method": "GET",
+				"method": "POST",
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "    {\r\n        \"title\": \"Mary Christmas\",\r\n        \"isbn\": \"9780064416543\",\r\n        \"publishedYear\": 2025,\r\n        \"price\": 1000.65,\r\n        \"pages\": 24,\r\n        \"authorId\": 14\r\n    }",
+					"raw": "    {\r\n        \"title\": \"Mary Christmas\",\r\n        \"isbn\": \"9780064416543\",\r\n        \"publishedYear\": 2025,\r\n        \"price\": 1000.65,\r\n        \"pages\": 24,\r\n        \"authorId\": 16\r\n    }",
 					"options": {
 						"raw": {
 							"language": "json"
